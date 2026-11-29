@@ -24,13 +24,13 @@ from PIL import Image, ImageDraw
 
 import render
 
-from glyphfile import read_glyphs, BASELINE_ROW, PX, UPM
+from glyphfile import Glyph, read_glyphs, BASELINE_ROW, PX, UPM
 
 ROOT = Path(__file__).resolve().parent
 FONTS = ROOT / "fonts"
 FAMILY = "Little Wonder"
 STEM = "LittleWonder"     # file names and the PostScript name
-VERSION = "1.000"
+VERSION = "1.001"
 RELEASE_DATE = datetime.datetime(2026, 11, 29, tzinfo=datetime.timezone.utc)
 
 # Vertical metrics: 7 px above the baseline, 2 below, and a 30-unit line gap,
@@ -114,6 +114,13 @@ def draw_glyph(contours):
     return pen.glyph()
 
 
+def fullwidth(chars):
+    """Full-width ASCII forms (U+FF01-U+FF5E) whose ASCII character the font draws,
+    each with that character: they share its glyph and its half-width advance."""
+    return {chr(cp): chr(cp - 0xFEE0) for cp in range(0xFF01, 0xFF5F)
+            if chr(cp - 0xFEE0) in chars and chr(cp) not in chars}
+
+
 def build_ttf(glyphs):
     # Characters that draw the same (a-z and A-Z) share one glyph.
     names, glyf, metrics, cmap = {}, {}, {}, {}
@@ -126,6 +133,8 @@ def build_ttf(glyphs):
             glyf[names[key]] = draw_glyph(outline(g.pixels()))
             metrics[names[key]] = (g.advance, min((x for x, _ in g.pixels()), default=0) * PX)
         cmap[ord(g.char)] = names[key]
+    for wide, ascii_ in fullwidth({g.char for g in glyphs}).items():
+        cmap[ord(wide)] = cmap[ord(ascii_)]
     order = [".notdef"] + sorted(set(cmap.values()), key=lambda n: min(c for c, m in cmap.items() if m == n))
     fb = FontBuilder(UPM, isTTF=True)
     fb.setupGlyphOrder(order)
@@ -242,6 +251,16 @@ def check_ttf(glyphs, ttf):
         assert sorted(got) == sorted(g.pixels()), (g.char, got, g.pixels())
 
 
+def check_fullwidth(glyphs, ttf):
+    """Every full-width form maps to its ASCII character's glyph."""
+    cmap = TTFont(ttf).getBestCmap()
+    pairs = fullwidth({g.char for g in glyphs})
+    assert len(pairs) == 94, len(pairs)
+    for wide, ascii_ in pairs.items():
+        assert cmap[ord(wide)] == cmap[ord(ascii_)], (wide, cmap.get(ord(wide)), cmap[ord(ascii_)])
+    return len(pairs)
+
+
 def check_grid(ttf):
     """Every advance and outline point must be a whole number of pixels."""
     font = TTFont(ttf)
@@ -270,10 +289,13 @@ def main():
     font = TTFont(ttf)
     font.flavor = "woff2"
     font.save(FONTS / f"{STEM}.woff2")
-    write_bdf(glyphs, FONTS / f"{STEM}.bdf")
+    by_char = {g.char: g for g in glyphs}
+    wide = [Glyph(w, by_char[a].rows, by_char[a].advance, by_char[a].x) for w, a in fullwidth(by_char).items()]
+    write_bdf(sorted(glyphs + wide, key=lambda g: ord(g.char)), FONTS / f"{STEM}.bdf")
     chart(glyphs, ttf, FONTS / f"{STEM}-chart.png")
     check_ttf(glyphs, ttf)
-    print(f"{len(glyphs)} characters; wrote {', '.join(sorted(p.name for p in FONTS.iterdir()))}")
+    n = check_fullwidth(glyphs, ttf)
+    print(f"{len(glyphs)} characters and {n} full-width forms; wrote {', '.join(sorted(p.name for p in FONTS.iterdir()))}")
 
 
 if __name__ == "__main__":

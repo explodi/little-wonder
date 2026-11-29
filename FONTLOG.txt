@@ -8,6 +8,9 @@ be distributed along with the Little Wonder fonts and any derivative works.
 ChangeLog
 ---------
 
+2026-11-29 Version 1.001
+- 1.001: full-width ASCII forms map to the existing glyphs.
+
 2026-11-29 Version 1.000
 - First release.
 

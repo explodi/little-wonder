@@ -33,6 +33,8 @@
   (ぁぃぅぇぉ ァィゥェォ っゃゅょ ッャュョ), ゛ ゜ 、。「」【】 ¥ and a set of
   game symbols (● ○ ★ ♥ ♪ ◆ ■ □ ◀ ▶ …).
 - **ー**, the long-vowel mark, which most katakana words need (ゲーム, スコア, プレイヤー).
+- **Full-width ASCII forms** (！？＆（）０–９Ａ–Ｚ and the rest of U+FF01–U+FF5E)
+  draw as their ASCII characters, at the same half width.
 - **Voiced kana**, precomposed: が–ぽ, ガ–ポ, ゔ, ヴ, ヷ, ヺ, so text typed the usual
   way (ゲ, not ケ゛) just works.
 
