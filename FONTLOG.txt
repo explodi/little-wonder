@@ -1,0 +1,22 @@
+FONTLOG for Little Wonder
+=========================
+
+This file provides information on the Little Wonder Font Software. It should
+be distributed along with the Little Wonder fonts and any derivative works.
+
+
+ChangeLog
+---------
+
+2026-11-29 Version 1.000
+- First release.
+
+
+Acknowledgements
+----------------
+
+N: explodi
+W: https://github.com/explodi/little-wonder
+
+N: hicc
+W: https://github.com/hicchicc
