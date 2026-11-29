@@ -8,6 +8,10 @@ be distributed along with the Little Wonder fonts and any derivative works.
 ChangeLog
 ---------
 
+2026-11-29 Version 1.002
+- Every character of charsets/en-es-de-ja.txt (English, Spanish, German and
+  Japanese): added « » „ ‚ – — · ß ẞ (drawn as a capital) ゎ ヮ ヵ ヶ 『』 ・ 〜.
+
 2026-11-29 Version 1.001
 - 1.001: full-width ASCII forms map to the existing glyphs.
 

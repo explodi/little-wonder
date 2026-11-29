@@ -18,6 +18,8 @@
 
 ![Before: ゲ ム and ス パ with gaps, every katakana word holding its breath. After: ゲーム スーパー](specimens/breath.png)
 
+![Close-up of the glyphs added in 1.002: ゎ ヮ ヵ ヶ, 『ゲーム』 〜 ・, ẞ ß « » „ ‚ – — ·, STRASSE STRAẞE](specimens/added.png)
+
 **日本語:** Little Wonder は、ゲーム用の小さなピクセルフォントです。英字の大文字とひらがな・カタカナが、
 同じ 10 ピクセルの枠、同じベースラインに並びます。長音符「ー」と濁音・半濁音のかな（ガ、パなど）も入っています。
 ライセンスは SIL Open Font License 1.1 です。
@@ -33,6 +35,9 @@
   (ぁぃぅぇぉ ァィゥェォ っゃゅょ ッャュョ), ゛ ゜ 、。「」【】 ¥ and a set of
   game symbols (● ○ ★ ♥ ♪ ◆ ■ □ ◀ ▶ …).
 - **ー**, the long-vowel mark, which most katakana words need (ゲーム, スコア, プレイヤー).
+- **Everything English, Spanish, German and Japanese text needs**, kanji aside:
+  [charsets/en-es-de-ja.txt](charsets/en-es-de-ja.txt), which the build checks
+  (« » „ ‚ – — · ß ẞ ゎ ヮ ヵ ヶ 『』 ・ 〜 among them; ß is drawn as a capital).
 - **Full-width ASCII forms** (！？＆（）０–９Ａ–Ｚ and the rest of U+FF01–U+FF5E)
   draw as their ASCII characters, at the same half width.
 - **Voiced kana**, precomposed: が–ぽ, ガ–ポ, ゔ, ヴ, ヷ, ヺ, so text typed the usual

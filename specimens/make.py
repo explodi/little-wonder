@@ -271,7 +271,18 @@ def beat():
     save(im, OUT / "beat.png")
 
 
+def added():
+    """Close-up of the glyphs added for the four-language set, beside their kin."""
+    im = Image.new("RGB", (100, 40), DEEP)
+    text(im, (4, 0), "ゎ ヮ ヵ ヶ  ゃ ャ ッ", P[14])
+    text(im, (4, 10), "『ゲーム』 〜 ・", P[12])
+    text(im, (4, 20), "ẞ ß « » „ ‚ – — ·", P[7])
+    text(im, (4, 30), "STRASSE STRAẞE", P[10])
+    save(im, OUT / "added.png", scale=8)
+
+
 if __name__ == "__main__":
+    added()
     beat()
     specimen()
     nyaa()

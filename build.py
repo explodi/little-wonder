@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parent
 FONTS = ROOT / "fonts"
 FAMILY = "Little Wonder"
 STEM = "LittleWonder"     # file names and the PostScript name
-VERSION = "1.001"
+VERSION = "1.002"
 RELEASE_DATE = datetime.datetime(2026, 11, 29, tzinfo=datetime.timezone.utc)
 
 # Vertical metrics: 7 px above the baseline, 2 below, and a 30-unit line gap,
@@ -251,6 +251,16 @@ def check_ttf(glyphs, ttf):
         assert sorted(got) == sorted(g.pixels()), (g.char, got, g.pixels())
 
 
+def check_charset(ttf):
+    """The font has every character of charsets/en-es-de-ja.txt (and the space)."""
+    need = " " + "".join(line.strip() for line in open(ROOT / "charsets" / "en-es-de-ja.txt", encoding="utf-8")
+                         if line.strip() and not line.startswith("#"))
+    cmap = TTFont(ttf).getBestCmap()
+    missing = [ch for ch in need if ord(ch) not in cmap]
+    assert not missing, f"missing from the four-language set: {''.join(missing)!r}"
+    return len(set(need))
+
+
 def check_fullwidth(glyphs, ttf):
     """Every full-width form maps to its ASCII character's glyph."""
     cmap = TTFont(ttf).getBestCmap()
@@ -295,7 +305,8 @@ def main():
     chart(glyphs, ttf, FONTS / f"{STEM}-chart.png")
     check_ttf(glyphs, ttf)
     n = check_fullwidth(glyphs, ttf)
-    print(f"{len(glyphs)} characters and {n} full-width forms; wrote {', '.join(sorted(p.name for p in FONTS.iterdir()))}")
+    m = check_charset(ttf)
+    print(f"{len(glyphs)} characters and {n} full-width forms; all {m} of the four-language set; wrote {', '.join(sorted(p.name for p in FONTS.iterdir()))}")
 
 
 if __name__ == "__main__":
