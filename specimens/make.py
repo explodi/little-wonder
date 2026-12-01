@@ -281,7 +281,34 @@ def added():
     save(im, OUT / "added.png", scale=8)
 
 
+def postcard():
+    """A postcard from orbit, in French and Brazilian Portuguese, with 1.003's letters."""
+    im = Image.new("RGB", (200, 84), DEEP)
+    d = ImageDraw.Draw(im)
+    stars(im, 5, 60, (0, 0, 200, 30), avoid=[(6, 2, 196, 28)])
+    d.ellipse([150, 50, 230, 130], fill=P[1])
+    d.ellipse([156, 56, 230, 130], fill=P[3])
+    text(im, (6, 2), "BON VOYAGE !", P[14], 2, outline=P[2])
+    text(im, (6, 30), "MON CŒUR RESTE À BORD, AVEC MA SŒUR.", P[7])
+    text(im, (6, 41), "L'HAŸ-LES-ROSES, ÆTHER, ŒUVRE", P[13])
+    d.line([6, 54, 140, 54], fill=P[1])
+    text(im, (6, 57), "BOA VIAGEM! SAUDAÇÕES DE SÃO PAULO,", P[10])
+    text(im, (6, 68), "MÃE. AS NAVES ESTÃO PRONTAS.", P[9])
+    save(im, OUT / "postcard.png")
+
+
+def accents():
+    """Close-up of the glyphs added for French and Brazilian Portuguese, beside their kin."""
+    im = Image.new("RGB", (100, 30), DEEP)
+    text(im, (4, 0), "Ã Õ ã õ  Ñ Ä Ö", P[14])
+    text(im, (4, 10), "Æ Œ æ œ Ÿ ÿ", P[12])
+    text(im, (4, 20), "SÃO JOÃO, CŒUR", P[10])
+    save(im, OUT / "accents.png", scale=8)
+
+
 if __name__ == "__main__":
+    accents()
+    postcard()
     added()
     beat()
     specimen()

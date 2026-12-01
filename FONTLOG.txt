@@ -8,6 +8,12 @@ be distributed along with the Little Wonder fonts and any derivative works.
 ChangeLog
 ---------
 
+2026-12-01 Version 1.003
+- Every character of charsets/en-es-de-fr-pt-ja.txt, which adds French and
+  Brazilian Portuguese to the set: added Ã Õ ã õ (Ñ's tilde), Æ Œ æ œ (5 pixels
+  wide), Ÿ ÿ, the no-break space (U+00A0) and the narrow no-break space
+  (U+202F, 1 pixel). The charset file is renamed from en-es-de-ja.txt.
+
 2026-11-29 Version 1.002
 - Every character of charsets/en-es-de-ja.txt (English, Spanish, German and
   Japanese): added « » „ ‚ – — · ß ẞ (drawn as a capital) ゎ ヮ ヵ ヶ 『』 ・ 〜.

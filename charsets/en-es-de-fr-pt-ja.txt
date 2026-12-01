@@ -1,6 +1,8 @@
-# Every character a game in English, Spanish, German and Japanese needs.
+# Every character a game in English, Spanish, German, French, Brazilian
+# Portuguese and Japanese needs.
 # The build fails if the font lacks any of them. Lines starting with '#' are
-# comments; every other non-space character is required. Kanji are not required.
+# comments; every other non-space character is required, and so are the space,
+# the no-break space and the narrow no-break space. Kanji are not required.
 
 # Printable ASCII
 !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~
@@ -8,6 +10,10 @@
 ÁÉÍÓÚÜÑáéíóúüñ¡¿ªº«»
 # German
 ÄÖÜäöüßẞ„“‚‘»«–—
+# French
+ÀÂÆÇÉÈÊËÎÏÔŒÙÛÜŸàâæçéèêëîïôœùûüÿ«»
+# Brazilian Portuguese
+ÁÀÂÃÇÉÊÍÓÔÕÚáàâãçéêíóôõú
 # Typography
 ’“”…·•°
 # Hiragana, with the small forms

@@ -18,6 +18,10 @@
 
 ![Before: ゲ ム and ス パ with gaps, every katakana word holding its breath. After: ゲーム スーパー](specimens/breath.png)
 
+![A postcard from orbit: BON VOYAGE !, MON CŒUR RESTE À BORD, AVEC MA SŒUR., L'HAŸ-LES-ROSES, ÆTHER, ŒUVRE, BOA VIAGEM! SAUDAÇÕES DE SÃO PAULO, MÃE. AS NAVES ESTÃO PRONTAS.](specimens/postcard.png)
+
+![Close-up of the glyphs added in 1.003: Ã Õ ã õ beside Ñ Ä Ö, Æ Œ æ œ Ÿ ÿ, SÃO JOÃO, CŒUR](specimens/accents.png)
+
 ![Close-up of the glyphs added in 1.002: ゎ ヮ ヵ ヶ, 『ゲーム』 〜 ・, ẞ ß « » „ ‚ – — ·, STRASSE STRAẞE](specimens/added.png)
 
 **日本語:** Little Wonder は、ゲーム用の小さなピクセルフォントです。英字の大文字とひらがな・カタカナが、
@@ -26,18 +30,22 @@
 
 ## What's included
 
-361 characters on one grid, for games in English, Spanish, German and Japanese:
+390 characters on one grid, for games in English, Spanish, German, French,
+Brazilian Portuguese and Japanese:
 
 - **Latin capitals**, 3 pixels wide and 5 tall: A–Z, digits, ASCII punctuation,
-  Á É Í Ó Ú Ñ Ü ¿ ¡, Ä Ö, À Â Ç È Ê Ë Ì Î Ï Ò Ô Ù Û, ª º ° ´ € £ … and
-  typographic quotes. Lowercase is drawn as capitals.
+  Á É Í Ó Ú Ñ Ü ¿ ¡, Ä Ö, À Â Ç È Ê Ë Ì Î Ï Ò Ô Ù Û, Ã Õ, Æ Œ Ÿ, ª º ° ´ € £ …
+  and typographic quotes. Lowercase is drawn as capitals.
 - **Hiragana and katakana**, 4 pixels wide and 5 tall, with the small kana
   (ぁぃぅぇぉ ァィゥェォ っゃゅょ ッャュョ), ゛ ゜ 、。「」【】 ¥ and a set of
   game symbols (● ○ ★ ♥ ♪ ◆ ■ □ ◀ ▶ …).
 - **ー**, the long-vowel mark, which most katakana words need (ゲーム, スコア, プレイヤー).
-- **Everything English, Spanish, German and Japanese text needs**, kanji aside:
-  [charsets/en-es-de-ja.txt](charsets/en-es-de-ja.txt), which the build checks
-  (« » „ ‚ – — · ß ẞ ゎ ヮ ヵ ヶ 『』 ・ 〜 among them; ß is drawn as a capital).
+- **Everything English, Spanish, German, French, Brazilian Portuguese and Japanese
+  text needs**, kanji aside: [charsets/en-es-de-fr-pt-ja.txt](charsets/en-es-de-fr-pt-ja.txt),
+  which the build checks (« » „ ‚ – — · ß ẞ Ã Õ Æ Œ Ÿ ゎ ヮ ヵ ヶ 『』 ・ 〜 among them;
+  ß, æ, œ and ÿ are drawn as capitals).
+- **Spaces**: the space and the no-break space are 2 pixels wide, and the narrow
+  no-break space (U+202F, French's before : ; ! ? and inside « ») is 1 pixel.
 - **Full-width ASCII forms** (！？＆（）０–９Ａ–Ｚ and the rest of U+FF01–U+FF5E)
   draw as their ASCII characters, at the same half width.
 - **Voiced kana**, precomposed: が–ぽ, ガ–ポ, ゔ, ヴ, ヷ, ヺ, so text typed the usual
