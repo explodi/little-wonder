@@ -306,7 +306,35 @@ def accents():
     save(im, OUT / "accents.png", scale=8)
 
 
+def transmission():
+    """A transmission in Polish and Turkish, with 1.004's letters."""
+    im = Image.new("RGB", (200, 84), DEEP)
+    d = ImageDraw.Draw(im)
+    stars(im, 7, 60, (0, 0, 200, 30), avoid=[(6, 2, 196, 28)])
+    d.ellipse([150, 50, 230, 130], fill=P[2])
+    d.ellipse([156, 56, 230, 130], fill=P[8])
+    text(im, (6, 2), "ŁĄCZNOŚĆ!", P[10], 2, outline=P[2])
+    text(im, (6, 30), "ZAŻÓŁĆ GĘŚLĄ JAŹŃ. GWIAZDA DELFINA", P[7])
+    text(im, (6, 41), "WZYWA: ŚPIESZCIE SIĘ, KOTY CZEKAJĄ!", P[12])
+    d.line([6, 54, 140, 54], fill=P[1])
+    text(im, (6, 57), "İSTANBUL'DAN SELAM! KEDİLER IŞIK", P[11])
+    text(im, (6, 68), "HIZINDA GİDİYOR. DOĞRU, ŞİMDİ!", P[9])
+    save(im, OUT / "transmission.png")
+
+
+def diacritics():
+    """Close-up of the glyphs added for Polish and Turkish, beside their kin."""
+    im = Image.new("RGB", (110, 47), DEEP)
+    text(im, (4, 2), "Ą Ć Ę Ł Ń Ś Ź Ż  Ç Á Ä", P[14])
+    text(im, (4, 13), "ą ć ę ł ń ś ź ż", P[12])
+    text(im, (4, 24), "Ğ İ I Ş  ğ ı ş", P[11])
+    text(im, (4, 36), "ŁÓDŹ, IĞDIR, ŞİŞLİ", P[10])
+    save(im, OUT / "diacritics.png", scale=8)
+
+
 if __name__ == "__main__":
+    diacritics()
+    transmission()
     accents()
     postcard()
     added()

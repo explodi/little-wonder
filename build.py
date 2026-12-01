@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parent
 FONTS = ROOT / "fonts"
 FAMILY = "Little Wonder"
 STEM = "LittleWonder"     # file names and the PostScript name
-VERSION = "1.003"
+VERSION = "1.004"
 RELEASE_DATE = datetime.datetime(2026, 12, 1, tzinfo=datetime.timezone.utc)
 
 # Vertical metrics: 7 px above the baseline, 2 below, and a 30-unit line gap,
@@ -252,13 +252,13 @@ def check_ttf(glyphs, ttf):
 
 
 def check_charset(ttf):
-    """The font has every character of charsets/en-es-de-fr-pt-ja.txt, and the
+    """The font has every character of charsets/en-es-de-fr-pt-it-pl-tr-ja.txt, and the
     spaces: the space, the no-break space and French's narrow no-break space."""
-    need = " \u00a0\u202f" + "".join(line.strip() for line in open(ROOT / "charsets" / "en-es-de-fr-pt-ja.txt", encoding="utf-8")
+    need = " \u00a0\u202f" + "".join(line.strip() for line in open(ROOT / "charsets" / "en-es-de-fr-pt-it-pl-tr-ja.txt", encoding="utf-8")
                          if line.strip() and not line.startswith("#"))
     cmap = TTFont(ttf).getBestCmap()
     missing = [ch for ch in need if ord(ch) not in cmap]
-    assert not missing, f"missing from the six-language set: {''.join(missing)!r}"
+    assert not missing, f"missing from the nine-language set: {''.join(missing)!r}"
     return len(set(need))
 
 
@@ -307,7 +307,7 @@ def main():
     check_ttf(glyphs, ttf)
     n = check_fullwidth(glyphs, ttf)
     m = check_charset(ttf)
-    print(f"{len(glyphs)} characters and {n} full-width forms; all {m} of the six-language set; wrote {', '.join(sorted(p.name for p in FONTS.iterdir()))}")
+    print(f"{len(glyphs)} characters and {n} full-width forms; all {m} of the nine-language set; wrote {', '.join(sorted(p.name for p in FONTS.iterdir()))}")
 
 
 if __name__ == "__main__":

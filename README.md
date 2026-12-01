@@ -20,6 +20,10 @@
 
 ![A postcard from orbit: BON VOYAGE !, MON CŒUR RESTE À BORD, AVEC MA SŒUR., L'HAŸ-LES-ROSES, ÆTHER, ŒUVRE, BOA VIAGEM! SAUDAÇÕES DE SÃO PAULO, MÃE. AS NAVES ESTÃO PRONTAS.](specimens/postcard.png)
 
+![A transmission in Polish and Turkish: ŁĄCZNOŚĆ!, ZAŻÓŁĆ GĘŚLĄ JAŹŃ. GWIAZDA DELFINA WZYWA: ŚPIESZCIE SIĘ, KOTY CZEKAJĄ!, İSTANBUL'DAN SELAM! KEDİLER IŞIK HIZINDA GİDİYOR. DOĞRU, ŞİMDİ!](specimens/transmission.png)
+
+![Close-up of the glyphs added in 1.004: Ą Ć Ę Ł Ń Ś Ź Ż beside Ç Á Ä, ą ć ę ł ń ś ź ż, Ğ İ I Ş and ğ ı ş, ŁÓDŹ, IĞDIR, ŞİŞLİ](specimens/diacritics.png)
+
 ![Close-up of the glyphs added in 1.003: Ã Õ ã õ beside Ñ Ä Ö, Æ Œ æ œ Ÿ ÿ, SÃO JOÃO, CŒUR](specimens/accents.png)
 
 ![Close-up of the glyphs added in 1.002: ゎ ヮ ヵ ヶ, 『ゲーム』 〜 ・, ẞ ß « » „ ‚ – — ·, STRASSE STRAẞE](specimens/added.png)
@@ -30,20 +34,22 @@
 
 ## What's included
 
-390 characters on one grid, for games in English, Spanish, German, French,
-Brazilian Portuguese and Japanese:
+412 characters on one grid, for games in English, Spanish, German, French,
+Brazilian Portuguese, Italian, Polish, Turkish and Japanese:
 
 - **Latin capitals**, 3 pixels wide and 5 tall: A–Z, digits, ASCII punctuation,
-  Á É Í Ó Ú Ñ Ü ¿ ¡, Ä Ö, À Â Ç È Ê Ë Ì Î Ï Ò Ô Ù Û, Ã Õ, Æ Œ Ÿ, ª º ° ´ € £ …
-  and typographic quotes. Lowercase is drawn as capitals.
+  Á É Í Ó Ú Ñ Ü ¿ ¡, Ä Ö, À Â Ç È Ê Ë Ì Î Ï Ò Ô Ù Û, Ã Õ, Æ Œ Ÿ,
+  Ą Ć Ę Ł Ń Ś Ź Ż, Ğ İ Ş, ª º ° ´ € £ … and typographic quotes. Lowercase is
+  drawn as capitals.
 - **Hiragana and katakana**, 4 pixels wide and 5 tall, with the small kana
   (ぁぃぅぇぉ ァィゥェォ っゃゅょ ッャュョ), ゛ ゜ 、。「」【】 ¥ and a set of
   game symbols (● ○ ★ ♥ ♪ ◆ ■ □ ◀ ▶ …).
 - **ー**, the long-vowel mark, which most katakana words need (ゲーム, スコア, プレイヤー).
-- **Everything English, Spanish, German, French, Brazilian Portuguese and Japanese
-  text needs**, kanji aside: [charsets/en-es-de-fr-pt-ja.txt](charsets/en-es-de-fr-pt-ja.txt),
-  which the build checks (« » „ ‚ – — · ß ẞ Ã Õ Æ Œ Ÿ ゎ ヮ ヵ ヶ 『』 ・ 〜 among them;
-  ß, æ, œ and ÿ are drawn as capitals).
+- **Everything English, Spanish, German, French, Brazilian Portuguese, Italian,
+  Polish, Turkish and Japanese text needs**, kanji aside:
+  [charsets/en-es-de-fr-pt-it-pl-tr-ja.txt](charsets/en-es-de-fr-pt-it-pl-tr-ja.txt),
+  which the build checks (« » „ ‚ – — · ß ẞ Ã Õ Æ Œ Ÿ Ą Ł Ż Ğ İ ı Ş ゎ ヮ ヵ ヶ 『』 ・ 〜
+  among them; ß, æ, œ, ÿ and the Polish and Turkish lowercase are drawn as capitals).
 - **Spaces**: the space and the no-break space are 2 pixels wide, and the narrow
   no-break space (U+202F, French's before : ; ! ? and inside « ») is 1 pixel.
 - **Full-width ASCII forms** (！？＆（）０–９Ａ–Ｚ and the rest of U+FF01–U+FF5E)
@@ -88,6 +94,9 @@ Notes:
 - Voiced kana are two cells wide: the base kana, then ゛ or ゜ in the next 5-pixel
   cell. Text should be in composed form (NFC); the combining ゙ (U+3099) isn't in
   the font.
+- Turkish: since lowercase is drawn as capitals, i is drawn as I and ı (dotless)
+  as I too, but Turkish capitalises i as İ. A game showing Turkish text should
+  draw its i as İ (U+0130), as an uppercase conversion with the Turkish locale does.
 - A few symbols sit on emoji code points (🐱 😐 🅾 ❎ ⬆ ⬇ ⬅ ➡). If Little Wonder
   comes first in a font stack, it draws those emoji as pixel symbols.
 

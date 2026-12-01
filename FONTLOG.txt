@@ -8,6 +8,14 @@ be distributed along with the Little Wonder fonts and any derivative works.
 ChangeLog
 ---------
 
+2026-12-01 Version 1.004
+- Every character of charsets/en-es-de-fr-pt-it-pl-tr-ja.txt, which adds Italian,
+  Polish and Turkish to the set: added Ą Ć Ę Ł Ń Ś Ź Ż ą ć ę ł ń ś ź ż (acutes and
+  Ż's dot as on Á and Ä, the ogonek hooking right in the descender rows, Ł 4
+  pixels wide) and Ğ İ Ş ğ ı ş (Ğ's breve a cup, Ş's cedilla Ç's, ı drawn as I).
+  Lowercase is drawn as capitals, as before. Italian needed no new glyph. The
+  charset file is renamed from en-es-de-fr-pt-ja.txt.
+
 2026-12-01 Version 1.003
 - Every character of charsets/en-es-de-fr-pt-ja.txt, which adds French and
   Brazilian Portuguese to the set: added Ã Õ ã õ (Ñ's tilde), Æ Œ æ œ (5 pixels
