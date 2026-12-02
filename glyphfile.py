@@ -12,6 +12,8 @@ baseline, row 7 sits on the baseline, rows 8-9 are descenders. One pixel is 100
 font units and the em is 1000 units (10 pixels). `advance` is in font units, a
 whole number of pixels; `x` is the column of the first row character, in
 pixels from the origin (a few accents start one pixel left of it). The header's text after the fields is a note.
+A note "= A" says the glyph is drawn exactly as A (Cyrillic А as Latin A, а as А);
+the build checks it.
 Blank lines and lines starting with '#' between glyphs are comments.
 """
 import re

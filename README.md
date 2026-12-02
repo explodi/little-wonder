@@ -34,22 +34,27 @@
 
 ## What's included
 
-412 characters on one grid, for games in English, Spanish, German, French,
-Brazilian Portuguese, Italian, Polish, Turkish and Japanese:
+484 characters on one grid, for games in English, Spanish, German, French,
+Brazilian Portuguese, Italian, Polish, Turkish, Russian, Ukrainian and Japanese:
 
 - **Latin capitals**, 3 pixels wide and 5 tall: A–Z, digits, ASCII punctuation,
   Á É Í Ó Ú Ñ Ü ¿ ¡, Ä Ö, À Â Ç È Ê Ë Ì Î Ï Ò Ô Ù Û, Ã Õ, Æ Œ Ÿ,
   Ą Ć Ę Ł Ń Ś Ź Ż, Ğ İ Ş, ª º ° ´ € £ … and typographic quotes. Lowercase is
   drawn as capitals.
+- **Cyrillic capitals** for Russian and Ukrainian, on the same grid and mostly
+  3 pixels wide: А–Я, Ё Є І Ї. И Й Л Ъ are 4 pixels wide, and Ж Ш Щ Ы Ю 5, like
+  M and W; А В Е К М Н О Р С Т Х І Ё are the Latin letters' glyphs. Lowercase is
+  drawn as capitals. Ukrainian's Ґ isn't drawn yet.
 - **Hiragana and katakana**, 4 pixels wide and 5 tall, with the small kana
   (ぁぃぅぇぉ ァィゥェォ っゃゅょ ッャュョ), ゛ ゜ 、。「」【】 ¥ and a set of
   game symbols (● ○ ★ ♥ ♪ ◆ ■ □ ◀ ▶ …).
 - **ー**, the long-vowel mark, which most katakana words need (ゲーム, スコア, プレイヤー).
 - **Everything English, Spanish, German, French, Brazilian Portuguese, Italian,
-  Polish, Turkish and Japanese text needs**, kanji aside:
-  [charsets/en-es-de-fr-pt-it-pl-tr-ja.txt](charsets/en-es-de-fr-pt-it-pl-tr-ja.txt),
-  which the build checks (« » „ ‚ – — · ß ẞ Ã Õ Æ Œ Ÿ Ą Ł Ż Ğ İ ı Ş ゎ ヮ ヵ ヶ 『』 ・ 〜
-  among them; ß, æ, œ, ÿ and the Polish and Turkish lowercase are drawn as capitals).
+  Polish, Turkish, Russian, Ukrainian and Japanese text needs**, kanji and Ґ aside:
+  [charsets/en-es-de-fr-pt-it-pl-tr-ru-uk-ja.txt](charsets/en-es-de-fr-pt-it-pl-tr-ru-uk-ja.txt),
+  which the build checks (« » „ ‚ – — · ß ẞ Ã Õ Æ Œ Ÿ Ą Ł Ż Ğ İ ı Ş Ё Є Ї Ъ ゎ ヮ ヵ ヶ 『』 ・ 〜
+  among them; ß, æ, œ, ÿ and the Polish, Turkish and Cyrillic lowercase are drawn as
+  capitals).
 - **Spaces**: the space and the no-break space are 2 pixels wide, and the narrow
   no-break space (U+202F, French's before : ; ! ? and inside « ») is 1 pixel.
 - **Full-width ASCII forms** (！？＆（）０–９Ａ–Ｚ and the rest of U+FF01–U+FF5E)

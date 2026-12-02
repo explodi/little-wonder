@@ -30,8 +30,8 @@ ROOT = Path(__file__).resolve().parent
 FONTS = ROOT / "fonts"
 FAMILY = "Little Wonder"
 STEM = "LittleWonder"     # file names and the PostScript name
-VERSION = "1.004"
-RELEASE_DATE = datetime.datetime(2026, 12, 1, tzinfo=datetime.timezone.utc)
+VERSION = "1.005"
+RELEASE_DATE = datetime.datetime(2026, 12, 2, tzinfo=datetime.timezone.utc)
 
 # Vertical metrics: 7 px above the baseline, 2 below, and a 30-unit line gap,
 # as the games that use the font have always laid it out.
@@ -152,7 +152,7 @@ def build_ttf(glyphs):
         "psName": f"{STEM}-Regular",
         "manufacturer": "explodi",
         "designer": "explodi, hicc",
-        "description": "A tiny pixel font for games: Latin capitals and Japanese kana on one grid, "
+        "description": "A tiny pixel font for games: Latin and Cyrillic capitals and Japanese kana on one grid, "
                        "with the long-vowel mark ー.",
         "vendorURL": "https://github.com/explodi/little-wonder",
         "designerURL": "https://github.com/explodi/little-wonder",
@@ -166,7 +166,7 @@ def build_ttf(glyphs):
         sTypoAscender=ASCENT, sTypoDescender=-DESCENT, sTypoLineGap=LINE_GAP,
         usWinAscent=WIN_ASCENT, usWinDescent=WIN_DESCENT,
         sxHeight=X_HEIGHT, sCapHeight=CAP_HEIGHT,
-        ulCodePageRange1=(1 << 0) | (1 << 17),   # Latin 1, JIS/Japan
+        ulCodePageRange1=(1 << 0) | (1 << 2) | (1 << 17),   # Latin 1, Cyrillic, JIS/Japan
         ulCodePageRange2=0,
     )
     fb.setupPost(isFixedPitch=0, underlinePosition=-PX, underlineThickness=PX)
@@ -252,13 +252,13 @@ def check_ttf(glyphs, ttf):
 
 
 def check_charset(ttf):
-    """The font has every character of charsets/en-es-de-fr-pt-it-pl-tr-ja.txt, and the
-    spaces: the space, the no-break space and French's narrow no-break space."""
-    need = " \u00a0\u202f" + "".join(line.strip() for line in open(ROOT / "charsets" / "en-es-de-fr-pt-it-pl-tr-ja.txt", encoding="utf-8")
+    """The font has every character of charsets/en-es-de-fr-pt-it-pl-tr-ru-uk-ja.txt,
+    and the spaces: the space, the no-break space and French's narrow no-break space."""
+    need = " \u00a0\u202f" + "".join(line.strip() for line in open(ROOT / "charsets" / "en-es-de-fr-pt-it-pl-tr-ru-uk-ja.txt", encoding="utf-8")
                          if line.strip() and not line.startswith("#"))
     cmap = TTFont(ttf).getBestCmap()
     missing = [ch for ch in need if ord(ch) not in cmap]
-    assert not missing, f"missing from the nine-language set: {''.join(missing)!r}"
+    assert not missing, f"missing from the eleven-language set: {''.join(missing)!r}"
     return len(set(need))
 
 
@@ -293,6 +293,10 @@ def main():
             base, mark = by_char[m.group(1)], by_char[m.group(2)]
             assert g.rows == [a + b for a, b in zip(base.rows, mark.rows)], g.char
             assert unicodedata.normalize("NFD", g.char)[0] == base.char
+        m = re.fullmatch(r"= (.)", g.note)   # drawn exactly as another character (Cyrillic А = Latin A)
+        if m:
+            same = by_char[m.group(1)]
+            assert (g.rows, g.advance, g.x) == (same.rows, same.advance, same.x), (g.char, same.char)
     FONTS.mkdir(exist_ok=True)
     ttf = FONTS / f"{STEM}.ttf"
     build_ttf(glyphs).save(ttf, reorderTables=True)
@@ -307,7 +311,7 @@ def main():
     check_ttf(glyphs, ttf)
     n = check_fullwidth(glyphs, ttf)
     m = check_charset(ttf)
-    print(f"{len(glyphs)} characters and {n} full-width forms; all {m} of the nine-language set; wrote {', '.join(sorted(p.name for p in FONTS.iterdir()))}")
+    print(f"{len(glyphs)} characters and {n} full-width forms; all {m} of the eleven-language set; wrote {', '.join(sorted(p.name for p in FONTS.iterdir()))}")
 
 
 if __name__ == "__main__":

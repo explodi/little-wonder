@@ -1,5 +1,6 @@
 # Every character a game in English, Spanish, German, French, Brazilian
-# Portuguese, Italian, Polish, Turkish and Japanese needs.
+# Portuguese, Italian, Polish, Turkish, Russian, Ukrainian and Japanese needs
+# (Ukrainian's Ґ ґ aside, which are not drawn yet).
 # The build fails if the font lacks any of them. Lines starting with '#' are
 # comments; every other non-space character is required, and so are the space,
 # the no-break space and the narrow no-break space. Kanji are not required.
@@ -20,6 +21,10 @@
 ĄĆĘŁŃÓŚŹŻąćęłńóśźż„”«»
 # Turkish
 ÇĞIİÖŞÜçğıiöşü
+# Russian
+АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя«»„“—
+# Ukrainian, Ґ ґ aside
+АБВГДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯабвгдеєжзиіїйклмнопрстуфхцчшщьюя’«»„“—
 # Typography
 ’“”…·•°
 # Hiragana, with the small forms

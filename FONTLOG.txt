@@ -8,6 +8,18 @@ be distributed along with the Little Wonder fonts and any derivative works.
 ChangeLog
 ---------
 
+2026-12-02 Version 1.005
+- Every character of charsets/en-es-de-fr-pt-it-pl-tr-ru-uk-ja.txt, which adds
+  Russian and Ukrainian to the set (Ukrainian's Ґ aside): the Cyrillic capitals
+  А–Я, Ё Є І Ї and their lowercase, drawn as capitals. А В Е К М Н О Р С Т Х І Ё
+  are the Latin glyphs; Ї is Ï with its dots kept in its own cell, so їй and її
+  keep their marks apart. Drawn: Б Г Д Є Ж З И Й Л П У Ф Ц Ч Ш Щ Ъ Ы Ь Э Ю Я,
+  mostly 3 pixels wide; И Й Л Ъ 4 (И's diagonal, Л's hooked foot), Ж Ш Щ Ы Ю 5.
+  П is an arch like the Latin N; Д's feet and the tails of Ц and Щ hang into the
+  descender rows; Й's breve is a cup like Ğ's. The build checks that a glyph
+  noted "= A" is drawn exactly as A. The charset file is renamed from
+  en-es-de-fr-pt-it-pl-tr-ja.txt.
+
 2026-12-01 Version 1.004
 - Every character of charsets/en-es-de-fr-pt-it-pl-tr-ja.txt, which adds Italian,
   Polish and Turkish to the set: added Ą Ć Ę Ł Ń Ś Ź Ż ą ć ę ł ń ś ź ż (acutes and
