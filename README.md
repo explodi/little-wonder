@@ -42,8 +42,8 @@ Brazilian Portuguese, Italian, Polish, Turkish, Russian, Ukrainian and Japanese:
   Ą Ć Ę Ł Ń Ś Ź Ż, Ğ İ Ş, ª º ° ´ € £ … and typographic quotes. Lowercase is
   drawn as capitals.
 - **Cyrillic capitals** for Russian and Ukrainian, on the same grid and mostly
-  3 pixels wide: А–Я, Ё Є І Ї. И Й Л Ъ are 4 pixels wide, and Ж Ш Щ Ы Ю 5, like
-  M and W; А В Е К М Н О Р С Т Х І Ё are the Latin letters' glyphs. Lowercase is
+  3 pixels wide: А–Я, Ё Є І Ї. Д И Й Л Ц Ъ are 4 pixels wide, Ж Ш Ы Ю 5, like
+  M and W, and Щ 6; every one stays within the capitals' 5 rows. А В Е К М Н О Р С Т Х І Ё are the Latin letters' glyphs. Lowercase is
   drawn as capitals. Ukrainian's Ґ isn't drawn yet.
 - **Hiragana and katakana**, 4 pixels wide and 5 tall, with the small kana
   (ぁぃぅぇぉ ァィゥェォ っゃゅょ ッャュョ), ゛ ゜ 、。「」【】 ¥ and a set of
